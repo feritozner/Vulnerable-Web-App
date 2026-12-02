@@ -8,7 +8,8 @@ import html
 from flask import Flask, request, render_template, redirect, url_for, session,render_template_string
 import base64
 import requests
-
+from werkzeug.serving import WSGIRequestHandler
+WSGIRequestHandler.protocol_version = "HTTP/1.1"
 
 app = Flask(__name__)
 app.secret_key = "secret_key"
@@ -293,4 +294,4 @@ def ssrf():
 
 
 if __name__ == '__main__':
-    app.run(debug=True,host="127.0.0.1",port=5000)
+    app.run(debug=True,host="127.0.0.1",port=5000,threaded=True)
